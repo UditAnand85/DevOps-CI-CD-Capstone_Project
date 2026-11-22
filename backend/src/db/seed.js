@@ -19,12 +19,17 @@ import { admins, teachers } from "./schema.js";
 const adminsSeedData = [
   { username: "UditAnand", email: "uditanand@admin.com", password: "12345678" },
   { username: "admin",      email: "admin@university.edu", password: "12345678" },
+  { username: "abhishek",   email: "abhishek@admin.com", password: "12345678" },
+  { username: "moazzam",    email: "moazzam@admin.com", password: "12345678" },
 ];
 
 // ─── CONFIGURE YOUR TEACHERS HERE ────────────────────────────────────────────
 const teachersSeedData = [
   { username: "teacher1",   email: "teacher1@admin.com",  password: "12345678", full_name: "Dr. Teacher One" },
   { username: "prof_smith", email: "smith@university.edu", password: "12345678",  full_name: "Prof. John Smith" },
+  { username: "moazzam",    email: "moazzam@admin.com", password: "12345678", full_name: "Moazzam" },
+  { username: "UditAnand",  email: "uditanand@admin.com", password: "1234568", full_name: "Udit Anand" },
+  { username: "abhishek",   email: "abhishek@admin.com", password: "12345678", full_name: "Abhishek" },
 ];
 // ─────────────────────────────────────────────────────────────────────────────
 
