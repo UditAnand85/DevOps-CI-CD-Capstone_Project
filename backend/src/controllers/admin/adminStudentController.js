@@ -3,8 +3,8 @@ import { eq } from "drizzle-orm";
 import fs from "fs";
 import csvParser from "csv-parser";
 import ExcelJS from "exceljs";
-import { db } from "../db/db.js";
-import { students } from "../db/schema.js";
+import { db } from "../../db/db.js";
+import { students } from "../../db/schema.js";
 
 // GET /api/admin/students
 export async function getAllStudents(req, res, next) {

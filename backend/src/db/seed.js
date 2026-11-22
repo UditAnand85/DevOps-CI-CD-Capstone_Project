@@ -13,12 +13,18 @@ dotenv.config();
 
 import bcrypt from "bcryptjs";
 import { db } from "./db.js";
-import { admins } from "./schema.js";
+import { admins, teachers } from "./schema.js";
 
 // ─── CONFIGURE YOUR ADMINS HERE ──────────────────────────────────────────────
 const adminsSeedData = [
-  { username: "superadmin", password: "Admin@1234" },
-  { username: "teacher1",   password: "Teacher@5678" },
+  { username: "UditAnand", email: "uditanand@admin.com", password: "12345678" },
+  { username: "admin",      email: "admin@university.edu", password: "12345678" },
+];
+
+// ─── CONFIGURE YOUR TEACHERS HERE ────────────────────────────────────────────
+const teachersSeedData = [
+  { username: "teacher1",   email: "teacher1@admin.com",  password: "12345678", full_name: "Dr. Teacher One" },
+  { username: "prof_smith", email: "smith@university.edu", password: "12345678",  full_name: "Prof. John Smith" },
 ];
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -30,10 +36,36 @@ async function seed() {
 
     await db
       .insert(admins)
-      .values({ username: admin.username, password_hash })
-      .onConflictDoNothing(); // skip if username already exists
+      .values({
+        username: admin.username,
+        email: admin.email || null,
+        password_hash,
+      })
+      .onConflictDoUpdate({
+        target: admins.username,
+        set:    { email: admin.email || null, password_hash },
+      });
 
-    console.log(`   ✔ Admin created / already exists: ${admin.username}`);
+    console.log(`   ✔ Admin upserted: ${admin.username} (${admin.email || "no email"})`);
+  }
+
+  for (const teacher of teachersSeedData) {
+    const password_hash = await bcrypt.hash(teacher.password, 12);
+
+    await db
+      .insert(teachers)
+      .values({
+        username: teacher.username,
+        email: teacher.email || null,
+        password_hash,
+        full_name: teacher.full_name,
+      })
+      .onConflictDoUpdate({
+        target: teachers.username,
+        set:    { email: teacher.email || null, password_hash, full_name: teacher.full_name },
+      });
+
+    console.log(`   ✔ Teacher upserted: ${teacher.username} (${teacher.email || "no email"})`);
   }
 
   console.log("✅  Seed completed.");

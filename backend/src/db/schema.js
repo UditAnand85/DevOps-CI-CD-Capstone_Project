@@ -40,7 +40,16 @@ export const dayOfWeekEnum = pgEnum("day_of_week", [
 export const admins = pgTable("admins", {
   admin_id: serial("admin_id").primaryKey(),
   username: varchar("username", { length: 100 }).notNull().unique(),
+  email: varchar("email", { length: 255 }).unique(),
   password_hash: text("password_hash").notNull(),
+});
+
+export const teachers = pgTable("teachers", {
+  teacher_id: serial("teacher_id").primaryKey(),
+  username: varchar("username", { length: 100 }).notNull().unique(),
+  email: varchar("email", { length: 255 }).unique(),
+  password_hash: text("password_hash").notNull(),
+  full_name: varchar("full_name", { length: 200 }),
 });
 
 export const students = pgTable("students", {

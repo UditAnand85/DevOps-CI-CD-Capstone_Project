@@ -57,7 +57,7 @@ app.get("/health", (_req, res) => {
 
 // ─── Routes ───────────────────────────────────────────────────────────────────
 app.use("/api/auth",    authRoutes);
-app.use("/api",         studentRoutes);     // /api/profile, /api/timetable, etc.
+app.use("/api/student", studentRoutes);  // /api/student/profile, /api/student/timetable, etc.
 app.use("/api/admin",   adminRoutes);
 
 // ─── Error Handling ──────────────────────────────────────────────────────────

@@ -1,0 +1,259 @@
+/* ============================================================
+   Landing Page Styles — EduTrack
+   ============================================================ */
+
+/* ── Root ── */
+.landing-root {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0a0a0a;
+  overflow: hidden;
+}
+
+/* ── Particle canvas ── */
+.landing-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Navbar ── */
+.landing-nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 40px;
+}
+
+.landing-nav-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f0f0f0;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.landing-nav-btn:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.landing-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.landing-logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: #ffffff;
+  color: #0a0a0a;
+  font-weight: 900;
+  font-size: 13px;
+  border-radius: 8px;
+  letter-spacing: -0.5px;
+  font-family: 'Inter', sans-serif;
+}
+
+.landing-logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f0f0f0;
+  letter-spacing: -0.5px;
+}
+
+/* ── Hero ── */
+.landing-hero {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  gap: 28px;
+}
+
+/* Badge */
+.landing-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 18px;
+  border: 1px solid #2a2a2a;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #8a8a8a;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.03);
+  animation: fadeUp 0.6s ease both;
+}
+
+/* Title */
+.landing-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -3px;
+  color: #f0f0f0;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+
+.landing-title-line {
+  display: block;
+}
+
+.landing-title-accent {
+  display: block;
+  position: relative;
+  color: #ffffff;
+}
+
+.landing-title-accent::after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 100%;
+  margin-top: 4px;
+  background: linear-gradient(90deg, transparent, #ffffff 30%, #aaaaff 70%, transparent);
+  border-radius: 999px;
+  opacity: 0.7;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* Tagline */
+.landing-tagline {
+  font-size: clamp(15px, 2.5vw, 18px);
+  color: #8a8a8a;
+  max-width: 480px;
+  line-height: 1.7;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+
+/* CTA buttons */
+.landing-cta-group {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+
+.landing-btn {
+  padding: 14px 40px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  letter-spacing: 0.02em;
+}
+
+.landing-btn:hover {
+  transform: translateY(-2px);
+}
+
+.landing-btn:active {
+  transform: translateY(0);
+}
+
+/* Primary — white filled */
+.landing-btn-primary {
+  background: #ffffff;
+  color: #0a0a0a;
+  box-shadow: 0 0 0 0 rgba(255,255,255,0);
+}
+
+.landing-btn-primary:hover {
+  box-shadow: 0 8px 30px rgba(255,255,255,0.18);
+}
+
+/* Outline */
+.landing-btn-outline {
+  background: transparent;
+  color: #f0f0f0;
+  border: 1.5px solid #3a3a3a;
+}
+
+.landing-btn-outline:hover {
+  border-color: #ffffff;
+  box-shadow: 0 8px 30px rgba(255,255,255,0.08);
+}
+
+/* Enrollment notice */
+.landing-enrollment-notice {
+  font-size: 13px;
+  color: #71717a;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 16px;
+  border-radius: 999px;
+  animation: fadeUp 0.7s 0.4s ease both;
+}
+
+/* ── Feature pills ── */
+.landing-features {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 32px 24px;
+  animation: fadeUp 0.7s 0.5s ease both;
+}
+
+.landing-pill {
+  padding: 8px 20px;
+  border: 1px solid #1e1e1e;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #5a5a5a;
+  background: rgba(255,255,255,0.02);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.landing-pill:hover {
+  border-color: #3a3a3a;
+  color: #9a9a9a;
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .landing-nav      { padding: 20px 20px; }
+  .landing-cta-group { flex-direction: column; align-items: stretch; }
+  .landing-btn      { width: 100%; text-align: center; }
+}

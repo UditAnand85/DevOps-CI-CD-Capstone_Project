@@ -93,4 +93,22 @@ Admin — Results
 • PUT /api/admin/results/:id — Updates/corrects a student's marks.
 
 
+---------------------------------Frontend----------------------------
 
+Now Time to create Frontend I don't want any advance frontend just most basic one 
+keep it black and white as i want it to be professional heading should be Student Managemenet System
+
+Have a side navbar same as youtube so that student can access all features from there 
+
+Make a seperate Admin Page for the Admin also which will be having all the features i have mentioned in backend 
+
+Technologies 
+only use "React.js" for the frontend try to make it responsive 
+
+only add those features i have mentined earlier 
+1. Login for student only for now 
+2. TimeTable section where student's can see their time tables 
+3. Result's where Mark's will be store for the project 
+4. Attendance Section of the project
+
+all API's i have mentioned already all endpoint's make frontend only in that way and then connect both frontend and Backend

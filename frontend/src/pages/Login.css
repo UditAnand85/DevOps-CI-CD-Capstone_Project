@@ -1,0 +1,572 @@
+/* ============================================================
+   Split-Screen Login Page Styles — EduTrack
+   ============================================================ */
+
+.split-login-root {
+  min-height: 100vh;
+  width: 100%;
+  background: #080808;
+  color: #f3f3f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  position: relative;
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Subtle background glow effect */
+.split-login-root::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.split-login-root::after {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  right: 15%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Main Split Container */
+.split-login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1080px;
+  min-height: 620px;
+  background: #111113;
+  border: 1px solid #242428;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 1px rgba(255, 255, 255, 0.1);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   LEFT HALF: CREDENTIALS FORM
+   ───────────────────────────────────────────────────────────── */
+.login-left-half {
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #111113;
+  border-right: 1px solid #1f1f23;
+  box-sizing: border-box;
+}
+
+.login-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.login-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #888892;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.login-back-link:hover {
+  color: #ffffff;
+  transform: translateX(-2px);
+}
+
+.login-brand-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-brand-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #000;
+  font-weight: 800;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f3f3f3;
+  letter-spacing: -0.3px;
+}
+
+.login-header-group {
+  margin-bottom: 24px;
+}
+
+.login-page-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  margin: 0 0 8px 0;
+  color: #ffffff;
+}
+
+.login-page-desc {
+  font-size: 14px;
+  color: #888892;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Active Role Badge Indicator */
+.active-role-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 20px;
+  border: 1px solid;
+  transition: all 0.25s ease;
+}
+
+.active-role-indicator.student {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.35);
+  color: #60a5fa;
+}
+
+.active-role-indicator.teacher {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+
+.active-role-indicator.admin {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+}
+
+.active-role-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* Error Box */
+.login-error-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 10px;
+  color: #fca5a5;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-bottom: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+/* Form inputs */
+.login-field-group {
+  margin-bottom: 18px;
+}
+
+.login-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #d1d1d6;
+  margin-bottom: 8px;
+}
+
+.login-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-input {
+  width: 100%;
+  height: 44px;
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 14px;
+  color: #ffffff;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-sizing: border-box;
+}
+
+.login-input::placeholder {
+  color: #52525b;
+}
+
+.login-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.login-input.has-toggle {
+  padding-right: 44px;
+}
+
+.login-toggle-pw {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: #71717a;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: color 0.15s;
+}
+
+.login-toggle-pw:hover {
+  color: #ffffff;
+}
+
+/* Submit Button */
+.login-submit-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+  margin-top: 8px;
+}
+
+.login-submit-btn.student {
+  background: #3b82f6;
+  color: #ffffff;
+}
+.login-submit-btn.student:hover:not(:disabled) {
+  background: #2563eb;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+  transform: translateY(-1px);
+}
+
+.login-submit-btn.teacher {
+  background: #10b981;
+  color: #ffffff;
+}
+.login-submit-btn.teacher:hover:not(:disabled) {
+  background: #059669;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+  transform: translateY(-1px);
+}
+
+.login-submit-btn.admin {
+  background: #f59e0b;
+  color: #000000;
+}
+.login-submit-btn.admin:hover:not(:disabled) {
+  background: #d97706;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+  transform: translateY(-1px);
+}
+
+.login-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Bottom Note */
+.login-footer-note {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #1e1e24;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #71717a;
+  text-align: center;
+}
+
+.login-footer-note strong {
+  color: #a1a1aa;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   RIGHT HALF: OPTIONS BUTTONS (STUDENT, TEACHER, ADMIN)
+   ───────────────────────────────────────────────────────────── */
+.login-right-half {
+  padding: 44px 40px;
+  background: #0d0d10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.login-roles-header {
+  margin-bottom: 22px;
+}
+
+.login-roles-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.4px;
+}
+
+.login-roles-subtitle {
+  font-size: 13px;
+  color: #888892;
+  margin: 0;
+}
+
+/* Options Buttons Container */
+.role-options-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+/* Individual Role Option Card/Button */
+.role-option-card {
+  position: relative;
+  background: #151518;
+  border: 1.5px solid #26262b;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.role-option-card:hover {
+  background: #1a1a20;
+  border-color: #3b3b42;
+  transform: translateY(-1px);
+}
+
+/* Active State for Role Card */
+.role-option-card.selected.student {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: #3b82f6;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.15);
+}
+
+.role-option-card.selected.teacher {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: #10b981;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+}
+
+.role-option-card.selected.admin {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: #f59e0b;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
+}
+
+.role-option-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+}
+
+.role-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  background: #202025;
+  border: 1px solid #2d2d34;
+}
+
+.role-option-card.student .role-icon-box {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+.role-option-card.teacher .role-icon-box {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.role-option-card.admin .role-icon-box {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.25);
+}
+
+.role-info-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.role-info-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.role-info-badge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #26262d;
+  color: #a1a1aa;
+}
+
+.role-info-desc {
+  font-size: 12px;
+  color: #71717a;
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* Explicit Action Button on Right of Card */
+.role-action-btn {
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.role-action-btn.student {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+.role-option-card.selected.student .role-action-btn.student,
+.role-action-btn.student:hover {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+.role-action-btn.teacher {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.role-option-card.selected.teacher .role-action-btn.teacher,
+.role-action-btn.teacher:hover {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+}
+
+.role-action-btn.admin {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+.role-option-card.selected.admin .role-action-btn.admin,
+.role-action-btn.admin:hover {
+  background: #f59e0b;
+  color: #000000;
+  border-color: #f59e0b;
+}
+
+.role-right-footer {
+  padding-top: 16px;
+  border-top: 1px solid #1b1b20;
+  font-size: 12px;
+  color: #63636c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.role-hint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 860px) {
+  .split-login-card {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+
+  .login-left-half {
+    border-right: none;
+    border-bottom: 1px solid #1f1f23;
+    padding: 32px 24px;
+  }
+
+  .login-right-half {
+    padding: 32px 24px;
+  }
+}

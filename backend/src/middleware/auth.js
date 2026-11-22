@@ -27,8 +27,18 @@ export function authenticate(req, res, next) {
  * Must be used AFTER the `authenticate` middleware.
  */
 export function requireAdmin(req, res, next) {
-  if (req.user?.role !== "admin") {
-    return res.status(403).json({ error: "Admin access required." });
+  if (req.user?.role !== "admin" && req.user?.role !== "teacher") {
+    return res.status(403).json({ error: "Admin or Teacher access required." });
+  }
+  next();
+}
+
+/**
+ * Restricts a route to teachers (or admins).
+ */
+export function requireTeacher(req, res, next) {
+  if (req.user?.role !== "teacher" && req.user?.role !== "admin") {
+    return res.status(403).json({ error: "Teacher access required." });
   }
   next();
 }
