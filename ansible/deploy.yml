@@ -1,0 +1,71 @@
+---
+- name: Build and deploy Student Management System
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    project_root: "{{ playbook_dir }}/.."
+    k8s_namespace: student-management
+    backend_image: "{{ lookup('env', 'BACKEND_IMAGE') | default('student-management-backend:local', true) }}"
+    frontend_image: "{{ lookup('env', 'FRONTEND_IMAGE') | default('student-management-frontend:local', true) }}"
+    database_url: "{{ lookup('env', 'DATABASE_URL') }}"
+    jwt_secret: "{{ lookup('env', 'JWT_SECRET') }}"
+    kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default(lookup('env', 'USERPROFILE') | default(lookup('env', 'HOME'), true) + '/.kube/config', true) }}"
+    push_images: "{{ lookup('env', 'PUSH_IMAGES') | default('false', true) | bool }}"
+
+  tasks:
+    - name: Require application secrets
+      ansible.builtin.assert:
+        that:
+          - database_url | length > 0
+          - jwt_secret | length >= 32
+        fail_msg: Set DATABASE_URL and a JWT_SECRET of at least 32 characters in the environment.
+
+    - name: Build backend image
+      community.docker.docker_image:
+        name: "{{ backend_image | regex_replace(':[^/:]+$', '') }}"
+        tag: "{{ backend_image.split(':')[-1] }}"
+        source: build
+        push: "{{ push_images }}"
+        build:
+          path: "{{ project_root }}/backend"
+
+    - name: Build frontend image
+      community.docker.docker_image:
+        name: "{{ frontend_image | regex_replace(':[^/:]+$', '') }}"
+        tag: "{{ frontend_image.split(':')[-1] }}"
+        source: build
+        push: "{{ push_images }}"
+        build:
+          path: "{{ project_root }}/frontend"
+
+    - name: Create application namespace
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: present
+        src: "{{ project_root }}/k8s/namespace.yaml"
+
+    - name: Apply application secrets
+      no_log: true
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: present
+        definition:
+          apiVersion: v1
+          kind: Secret
+          metadata:
+            name: app-secrets
+            namespace: "{{ k8s_namespace }}"
+          type: Opaque
+          stringData:
+            DATABASE_URL: "{{ database_url }}"
+            JWT_SECRET: "{{ jwt_secret }}"
+
+    - name: Deploy application workloads and services
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig_path }}"
+        state: present
+        src: "{{ project_root }}/k8s/app.yaml.j2"
+      vars:
+        backend_image: "{{ backend_image }}"
+        frontend_image: "{{ frontend_image }}"
