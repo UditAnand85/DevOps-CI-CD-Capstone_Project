@@ -12,6 +12,11 @@ import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 
 const app  = express();
 const PORT = process.env.PORT || 3000;
+const trustProxyHops = Number.parseInt(process.env.TRUST_PROXY_HOPS || "0", 10);
+
+if (Number.isInteger(trustProxyHops) && trustProxyHops > 0) {
+  app.set("trust proxy", trustProxyHops);
+}
 
 // ─── Security & Utility Middleware ───────────────────────────────────────────
 app.use(helmet());

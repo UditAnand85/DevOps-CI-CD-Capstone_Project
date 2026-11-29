@@ -10,7 +10,8 @@
     frontend_image: "{{ lookup('env', 'FRONTEND_IMAGE') | default('student-management-frontend:local', true) }}"
     database_url: "{{ lookup('env', 'DATABASE_URL') }}"
     jwt_secret: "{{ lookup('env', 'JWT_SECRET') }}"
-    kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default(lookup('env', 'USERPROFILE') | default(lookup('env', 'HOME'), true) + '/.kube/config', true) }}"
+    kubeconfig_home: "{{ lookup('env', 'USERPROFILE') | default(lookup('env', 'HOME'), true) }}"
+    kubeconfig_path: "{{ lookup('env', 'KUBECONFIG') | default(kubeconfig_home + '/.kube/config', true) }}"
     push_images: "{{ lookup('env', 'PUSH_IMAGES') | default('false', true) | bool }}"
 
   tasks:

@@ -9,7 +9,7 @@ Copy-Item .env.example .env
 docker compose up --build -d
 ```
 
-Open `http://localhost:8080`. Nginx serves the React app and proxies `/api` and `/health` to the backend container. Set `WEB_PORT` to change the local port.
+Open `http://localhost:8080`. Nginx serves the React app and proxies `/api` and `/health` to the backend container. Set `WEB_PORT` to change the local port. The proxy allows the app's 5 MB student import uploads and the browser talks to the API through the same origin.
 
 ## Kubernetes
 
@@ -29,7 +29,7 @@ The example image names work when those images are available to the cluster (for
 
 ## Ansible
 
-Install Docker, Ansible, the required collections, and the Kubernetes Python client. Configure access to a Kubernetes cluster through the current user's kubeconfig. Set `DATABASE_URL` and a random `JWT_SECRET` of at least 32 characters in the environment, then run:
+Install Docker with its engine running, Ansible, the Python Docker SDK, the Kubernetes Python client, and the required collections. Configure access to a Kubernetes cluster through the current user's kubeconfig. Set `DATABASE_URL` and a random `JWT_SECRET` of at least 32 characters in the environment, then run:
 
 ```powershell
 ansible-galaxy collection install -r ansible/requirements.yml
