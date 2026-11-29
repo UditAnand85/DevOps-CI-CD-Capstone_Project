@@ -2,7 +2,9 @@
 import axios from 'axios'
 
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000',
+  // Use the same origin by default. Vite proxies /api in development and
+  // the production Nginx container proxies it to the backend service.
+  baseURL: import.meta.env.VITE_API_URL || '',
   headers: { 'Content-Type': 'application/json' },
 })
 
