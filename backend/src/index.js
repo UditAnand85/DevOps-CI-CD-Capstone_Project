@@ -7,7 +7,7 @@ import rateLimit from "express-rate-limit";
 
 import authRoutes    from "./routes/auth.js";
 import studentRoutes from "./routes/student.js";
-import adminRoutes   from "./routes/admin.js";
+import teacherRoutes   from "./routes/teacher.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 
 const app  = express();
@@ -58,7 +58,7 @@ app.get("/health", (_req, res) => {
 // ─── Routes ───────────────────────────────────────────────────────────────────
 app.use("/api/auth",    authRoutes);
 app.use("/api/student", studentRoutes);  // /api/student/profile, /api/student/timetable, etc.
-app.use("/api/admin",   adminRoutes);
+app.use("/api/teacher",   teacherRoutes);
 
 // ─── Error Handling ──────────────────────────────────────────────────────────
 app.use(notFoundHandler);

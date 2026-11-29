@@ -8,6 +8,7 @@ import {
   time,
   pgEnum,
   uniqueIndex,
+  boolean,
 } from "drizzle-orm/pg-core";
 
 // ─── Enums ───────────────────────────────────────────────────────────────────
@@ -15,14 +16,6 @@ export const attendanceStatusEnum = pgEnum("attendance_status", [
   "present",
   "absent",
   "late",
-]);
-
-export const examTypeEnum = pgEnum("exam_type", [
-  "mid_term",
-  "final",
-  "assignment",
-  "quiz",
-  "lab",
 ]);
 
 export const dayOfWeekEnum = pgEnum("day_of_week", [
@@ -35,14 +28,9 @@ export const dayOfWeekEnum = pgEnum("day_of_week", [
   "Sunday",
 ]);
 
-// ─── Tables ──────────────────────────────────────────────────────────────────
+export const courseCategoryEnum = pgEnum("course_category", ["major", "minor"]);
 
-export const admins = pgTable("admins", {
-  admin_id: serial("admin_id").primaryKey(),
-  username: varchar("username", { length: 100 }).notNull().unique(),
-  email: varchar("email", { length: 255 }).unique(),
-  password_hash: text("password_hash").notNull(),
-});
+// ─── Tables ──────────────────────────────────────────────────────────────────
 
 export const teachers = pgTable("teachers", {
   teacher_id: serial("teacher_id").primaryKey(),
@@ -50,6 +38,10 @@ export const teachers = pgTable("teachers", {
   email: varchar("email", { length: 255 }).unique(),
   password_hash: text("password_hash").notNull(),
   full_name: varchar("full_name", { length: 200 }),
+});
+export const semesters = pgTable("semesters", {
+  semester_id: integer("semester_id").primaryKey(),
+  semester_name: varchar("semester_name", { length: 50 }).notNull().unique(),
 });
 
 export const students = pgTable("students", {
@@ -59,14 +51,26 @@ export const students = pgTable("students", {
   email: varchar("email", { length: 255 }).notNull().unique(),
   username: varchar("username", { length: 100 }).notNull().unique(),
   password_hash: text("password_hash").notNull(),
-  current_semester: integer("current_semester").notNull().default(1),
+  current_semester: integer("current_semester").notNull().default(1).references(() => semesters.semester_id),
+  must_change_password: boolean("must_change_password").notNull().default(false),
 });
 
 export const courses = pgTable("courses", {
   course_id: serial("course_id").primaryKey(),
+  semester_id: integer("semester_id").notNull().references(() => semesters.semester_id),
   course_name: varchar("course_name", { length: 255 }).notNull(),
-  credits: integer("credits").notNull().default(3),
+  category: courseCategoryEnum("category").notNull().default("major"),
+  credits: integer("credits").notNull().default(4),
 });
+
+export const course_teachers = pgTable(
+  "course_teachers",
+  {
+    course_id: integer("course_id").notNull().references(() => courses.course_id, { onDelete: "cascade" }),
+    teacher_id: integer("teacher_id").notNull().references(() => teachers.teacher_id, { onDelete: "cascade" }),
+  },
+  (table) => ({ uniqueCourseTeacher: uniqueIndex("unique_course_teacher").on(table.course_id, table.teacher_id) })
+);
 
 export const student_courses = pgTable(
   "student_courses",
@@ -88,7 +92,6 @@ export const student_courses = pgTable(
 
 export const timetables = pgTable("timetables", {
   timetable_id: serial("timetable_id").primaryKey(),
-  semester: integer("semester").notNull(),
   course_id: integer("course_id")
     .notNull()
     .references(() => courses.course_id, { onDelete: "cascade" }),
@@ -108,17 +111,4 @@ export const attendance = pgTable("attendance", {
     .references(() => courses.course_id, { onDelete: "cascade" }),
   date: date("date").notNull(),
   status: attendanceStatusEnum("status").notNull(),
-});
-
-export const results = pgTable("results", {
-  result_id: serial("result_id").primaryKey(),
-  student_id: integer("student_id")
-    .notNull()
-    .references(() => students.student_id, { onDelete: "cascade" }),
-  course_id: integer("course_id")
-    .notNull()
-    .references(() => courses.course_id, { onDelete: "cascade" }),
-  exam_type: examTypeEnum("exam_type").notNull(),
-  marks_obtained: integer("marks_obtained").notNull(),
-  max_marks: integer("max_marks").notNull(),
-});
+}, (table) => ({ uniqueStudentCourseDate: uniqueIndex("unique_student_course_date").on(table.student_id, table.course_id, table.date) }));

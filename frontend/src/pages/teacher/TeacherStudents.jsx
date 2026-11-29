@@ -1,13 +1,13 @@
 import { useEffect, useState, useRef } from 'react'
 import {
-  adminGetStudents, adminAddStudent,
-  adminUpdateStudent, adminDeleteStudent,
-  adminImportStudents,
+  teacherGetStudents, teacherAddStudent,
+  teacherUpdateStudent, teacherDeleteStudent,
+  teacherImportStudents,
 } from '../../api'
 
-const EMPTY = { first_name:'', last_name:'', email:'', username:'', password:'', current_semester:1 }
+const EMPTY = { first_name:'', last_name:'', email:'', username:'', current_semester:1 }
 
-export default function AdminStudents() {
+export default function TeacherStudents() {
   const [students, setStudents] = useState([])
   const [loading, setLoading]   = useState(true)
   const [error, setError]       = useState('')
@@ -26,7 +26,7 @@ export default function AdminStudents() {
   async function load() {
     setLoading(true)
     try {
-      const res = await adminGetStudents()
+      const res = await teacherGetStudents()
       setStudents(res.data || [])
     } catch { setError('Failed to load students.') }
     setLoading(false)
@@ -43,16 +43,16 @@ export default function AdminStudents() {
     setSaving(true)
     try {
       if (modal === 'add') {
-        await adminAddStudent(form)
+        await teacherAddStudent(form)
       } else {
         const payload = { ...form }
         if (!payload.password) delete payload.password
-        await adminUpdateStudent(editId, payload)
+        await teacherUpdateStudent(editId, payload)
       }
       closeModal()
       load()
     } catch (err) {
-      alert(err.response?.data?.message || 'Save failed.')
+      alert(err.response?.data?.error || err.response?.data?.message || 'Save failed.')
     }
     setSaving(false)
   }
@@ -60,7 +60,7 @@ export default function AdminStudents() {
   async function handleDelete(id) {
     if (!window.confirm('Delete this student?')) return
     try {
-      await adminDeleteStudent(id)
+      await teacherDeleteStudent(id)
       load()
     } catch { alert('Delete failed.') }
   }
@@ -90,7 +90,7 @@ export default function AdminStudents() {
     try {
       const formData = new FormData()
       formData.append('file', importFile)
-      const res = await adminImportStudents(formData)
+      const res = await teacherImportStudents(formData)
       setImportResult(res.data)
       load()
     } catch (err) {
@@ -100,7 +100,7 @@ export default function AdminStudents() {
   }
 
   function downloadSampleCSV() {
-    const csv = 'first_name,last_name,email,username,password,current_semester\nJohn,Doe,john.doe@example.com,johndoe,Password@123,1\nJane,Smith,jane.smith@example.com,janesmith,Password@456,2\n'
+    const csv = 'first_name,last_name,email,username,current_semester\nJohn,Doe,john.doe@example.com,johndoe,1\nJane,Smith,jane.smith@example.com,janesmith,2\n'
     const blob = new Blob([csv], { type: 'text/csv' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
@@ -122,6 +122,7 @@ export default function AdminStudents() {
         <h1>Students</h1>
         <p>Manage all registered students</p>
       </div>
+
 
       {error && <div className="alert alert-error">{error}</div>}
 
@@ -155,6 +156,7 @@ export default function AdminStudents() {
                   <th>Email</th>
                   <th>Username</th>
                   <th>Semester</th>
+                  <th>Account</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -166,6 +168,7 @@ export default function AdminStudents() {
                     <td>{s.email}</td>
                     <td style={{ color:'var(--text-muted)' }}>{s.username}</td>
                     <td>Sem {s.current_semester}</td>
+                    <td>{s.must_change_password ? 'Setup pending' : 'Active'}</td>
                     <td>
                       <div className="flex gap-8">
                         <button className="btn btn-outline btn-sm" onClick={() => openEdit(s)}>Edit</button>
@@ -211,14 +214,14 @@ export default function AdminStudents() {
                   <input className="form-input" required value={form.username} autoComplete="off"
                     onChange={e => setForm(f => ({ ...f, username: e.target.value }))} />
                 </div>
-                <div className="form-group">
-                  <label className="form-label">{modal === 'edit' ? 'New Password (optional)' : 'Password'}</label>
+                {modal === 'edit' && <div className="form-group">
+                  <label className="form-label">Password reset (optional)</label>
                   <input className="form-input" type="password"
                     autoComplete="new-password"
                     required={modal === 'add'}
                     value={form.password}
                     onChange={e => setForm(f => ({ ...f, password: e.target.value }))} />
-                </div>
+                </div>}
               </div>
               <div className="form-group">
                 <label className="form-label">Current Semester</label>
@@ -226,6 +229,7 @@ export default function AdminStudents() {
                   onChange={e => setForm(f => ({ ...f, current_semester: Number(e.target.value) }))}>
                   {[1,2,3,4,5,6,7,8].map(s => <option key={s} value={s}>Semester {s}</option>)}
                 </select>
+                <small style={{ color: 'var(--text-muted)' }}>Changing the semester automatically updates this student's course enrollments.</small>
               </div>
               <div className="modal-footer">
                 <button type="button" className="btn btn-outline" onClick={closeModal}>Cancel</button>
@@ -249,7 +253,7 @@ export default function AdminStudents() {
               <p style={{ color: 'var(--text-muted)', marginBottom: 12, fontSize: 13 }}>
                 Upload a <strong>.csv</strong> or <strong>.xlsx</strong> file with columns:
                 <code style={{ display: 'block', marginTop: 6, padding: 8, background: 'var(--bg-secondary)', borderRadius: 6, fontSize: 12 }}>
-                  first_name, last_name, email, username, password, current_semester
+                  first_name, last_name, email, username, current_semester
                 </code>
               </p>
 
@@ -272,7 +276,7 @@ export default function AdminStudents() {
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept=".csv,.xlsx,.xls"
+                  accept=".csv,.xlsx"
                   onChange={handleFileSelect}
                   style={{ display: 'none' }}
                 />
@@ -312,6 +316,8 @@ export default function AdminStudents() {
                   ) : (
                     <div>
                       <p>✅ <strong>{importResult.inserted}</strong> student(s) imported successfully.</p>
+                      <p style={{ marginTop: 6 }}>Students can use New here to check enrollment and choose a password.</p>
+
                       {importResult.errors?.length > 0 && (
                         <div style={{ marginTop: 6 }}>
                           <p style={{ color: '#ef4444' }}>⚠ {importResult.errors.length} row(s) failed:</p>

@@ -3,10 +3,12 @@ import { eq } from "drizzle-orm";
 import fs from "fs";
 import csvParser from "csv-parser";
 import ExcelJS from "exceljs";
+import { randomBytes } from "crypto";
 import { db } from "../../db/db.js";
 import { students } from "../../db/schema.js";
+import { syncStudentCourses } from "../../services/semesterEnrollment.js";
 
-// GET /api/admin/students
+// GET /api/teacher/students
 export async function getAllStudents(req, res, next) {
   try {
     const rows = await db
@@ -17,6 +19,7 @@ export async function getAllStudents(req, res, next) {
         email: students.email,
         username: students.username,
         current_semester: students.current_semester,
+        must_change_password: students.must_change_password,
       })
       .from(students);
 
@@ -26,22 +29,35 @@ export async function getAllStudents(req, res, next) {
   }
 }
 
-// POST /api/admin/students
+// POST /api/teacher/students
 export async function createStudent(req, res, next) {
   try {
-    const { first_name, last_name, email, username, password, current_semester } =
+    const { first_name, last_name, email, username, current_semester } =
       req.body;
 
-    if (!first_name || !last_name || !email || !username || !password) {
-      return res.status(400).json({ error: "All fields are required." });
+    if (!first_name || !last_name || !email || !username) {
+      return res.status(400).json({ error: "First name, last name, email, and username are required." });
     }
 
-    const password_hash = await bcrypt.hash(password, 12);
+    const temporary_password = randomBytes(9).toString("base64url");
+    const password_hash = await bcrypt.hash(temporary_password, 12);
 
-    const [newStudent] = await db
-      .insert(students)
-      .values({ first_name, last_name, email, username, password_hash, current_semester: current_semester ?? 1 })
+    const semester = Number(current_semester) || 1;
+    if (!Number.isInteger(semester) || semester < 1 || semester > 8) return res.status(400).json({ error: "Semester must be from 1 to 8." });
+    const newStudent = await db.transaction(async (tx) => {
+      const [created] = await tx.insert(students).values({
+        first_name: first_name.trim(),
+        last_name: last_name.trim(),
+        email: email.trim().toLowerCase(),
+        username: username.trim(),
+        password_hash,
+        current_semester: semester,
+        must_change_password: true,
+      })
       .returning();
+      await syncStudentCourses(tx, created.student_id, semester);
+      return created;
+    });
 
     const { password_hash: _, ...studentData } = newStudent;
     res.status(201).json(studentData);
@@ -54,7 +70,7 @@ export async function createStudent(req, res, next) {
   }
 }
 
-// POST /api/admin/students/import — CSV or Excel
+// POST /api/teacher/students/import — CSV or Excel
 export async function importStudents(req, res, next) {
   try {
     if (!req.file) {
@@ -92,34 +108,49 @@ export async function importStudents(req, res, next) {
 
     fs.unlinkSync(filePath); // clean up uploaded file
 
-    const inserted = [];
+    let inserted = 0;
     const errors = [];
 
     for (const row of rows) {
-      const { first_name, last_name, email, username, password, current_semester } = row;
-      if (!first_name || !last_name || !email || !username || !password) {
-        errors.push({ row, reason: "Missing required fields." });
+      const { first_name, last_name, email, username, current_semester } = row;
+      if (!first_name || !last_name || !email || !username) {
+        errors.push({ row, reason: "First name, last name, email, and username are required." });
         continue;
       }
       try {
-        const password_hash = await bcrypt.hash(String(password), 12);
-        const [s] = await db
-          .insert(students)
-          .values({ first_name, last_name, email, username, password_hash, current_semester: Number(current_semester) || 1 })
-          .returning();
-        inserted.push(s.student_id);
+        const temporary_password = randomBytes(9).toString("base64url");
+        const password_hash = await bcrypt.hash(temporary_password, 12);
+        const semester = Number(current_semester) || 1;
+        if (!Number.isInteger(semester) || semester < 1 || semester > 8) {
+          errors.push({ row, reason: "Semester must be from 1 to 8." });
+          continue;
+        }
+        await db.transaction(async (tx) => {
+          const [created] = await tx.insert(students).values({
+            first_name: String(first_name).trim(),
+            last_name: String(last_name).trim(),
+            email: String(email).trim().toLowerCase(),
+            username: String(username).trim(),
+            password_hash,
+            current_semester: semester,
+            must_change_password: true,
+          })
+          .returning({ student_id: students.student_id });
+          await syncStudentCourses(tx, created.student_id, semester);
+        });
+        inserted++;
       } catch (e) {
         errors.push({ row, reason: e.message });
       }
     }
 
-    res.status(201).json({ inserted: inserted.length, errors });
+    res.status(201).json({ inserted, errors });
   } catch (err) {
     next(err);
   }
 }
 
-// PUT /api/admin/students/:id
+// PUT /api/teacher/students/:id
 export async function updateStudent(req, res, next) {
   try {
     const id = Number(req.params.id);
@@ -131,14 +162,23 @@ export async function updateStudent(req, res, next) {
     if (last_name) updateData.last_name = last_name;
     if (email) updateData.email = email;
     if (username) updateData.username = username;
-    if (current_semester) updateData.current_semester = Number(current_semester);
+    if (current_semester !== undefined) updateData.current_semester = Number(current_semester);
+    if (updateData.current_semester !== undefined && (!Number.isInteger(updateData.current_semester) || updateData.current_semester < 1 || updateData.current_semester > 8)) {
+      return res.status(400).json({ error: "Semester must be from 1 to 8." });
+    }
     if (password) updateData.password_hash = await bcrypt.hash(password, 12);
+    if (password) updateData.must_change_password = true;
 
-    const [updated] = await db
-      .update(students)
-      .set(updateData)
-      .where(eq(students.student_id, id))
-      .returning();
+    const updated = await db.transaction(async (tx) => {
+      const [changed] = await tx.update(students)
+        .set(updateData)
+        .where(eq(students.student_id, id))
+        .returning();
+      if (changed && current_semester !== undefined) {
+        await syncStudentCourses(tx, changed.student_id, Number(current_semester));
+      }
+      return changed;
+    });
 
     if (!updated) return res.status(404).json({ error: "Student not found." });
 
@@ -152,7 +192,7 @@ export async function updateStudent(req, res, next) {
   }
 }
 
-// DELETE /api/admin/students/:id
+// DELETE /api/teacher/students/:id
 export async function deleteStudent(req, res, next) {
   try {
     const id = Number(req.params.id);

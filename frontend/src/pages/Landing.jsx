@@ -107,7 +107,7 @@ export default function Landing() {
         </h1>
 
         <p className="landing-tagline">
-          Track attendance, view timetables, access results — all in one place.
+          Manage student access, courses, timetables, and attendance in one place.
         </p>
 
         <div className="landing-cta-group">
@@ -121,13 +121,13 @@ export default function Landing() {
         </div>
 
         <p className="landing-enrollment-notice">
-          ℹ️ Student registration is handled exclusively by teachers and administrators.
+          ℹ️ Student registration is handled exclusively by teachers.
         </p>
       </main>
 
       {/* ── Feature pills ── */}
       <footer className="landing-features">
-        {['Attendance Tracking', 'Live Timetable', 'Results & Marks', 'Secure Login'].map(f => (
+        {['Student Access', 'Course Management', 'Live Timetable', 'Attendance Tracking'].map(f => (
           <div key={f} className="landing-pill">{f}</div>
         ))}
       </footer>

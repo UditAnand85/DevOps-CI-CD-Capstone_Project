@@ -4,7 +4,7 @@ import {
   getProfile,
   getTimetable,
   getAttendance,
-  getResults,
+  getCourses,
 } from "../controllers/studentController.js";
 
 const router = Router();
@@ -15,6 +15,6 @@ router.use(authenticate, requireStudent);
 router.get("/profile",    getProfile);
 router.get("/timetable",  getTimetable);
 router.get("/attendance", getAttendance);
-router.get("/results",    getResults);
+router.get("/courses", getCourses);
 
 export default router;

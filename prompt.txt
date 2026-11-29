@@ -1,25 +1,25 @@
 Project to be made "Student Management System"
-main aim of the project is to use multiple DevOps related tools mainly 
+main aim of the project is to use multiple DevOps related tools mainly
 1. git for version control
 2. Continous Integration using Jenkins
-3. Docker for container like thing 
+3. Docker for container like thing
 
-basic features i want are 
-1. User login 
-2. database connectivity 
-3. responsive web interface 
+basic features i want are
+1. User login
+2. database connectivity
+3. responsive web interface
 4. rest API's (for now we will make Backend using Node.js)
-5. Error Handling 
+5. Error Handling
 
 Features which should be in the project are :-
-1. Login for student only for now 
-2. TimeTable section where student's can see their time tables 
-3. Result's where Mark's will be store for the project 
+1. Login for student only for now
+2. TimeTable section where student's can see their time tables
+3. Result's where Mark's will be store for the project
 4. Attendance Section of the project
 
-DataBase Schema 
+DataBase Schema
 
-• admins (admin_id, username, password_hash)
+• teachers (teacher_id, username, password_hash)
 • students (student_id, first_name, last_name, email, username, password_hash, current_semester)
 • courses (course_id, course_name, credits)
 • student_courses (student_id, course_id)
@@ -27,19 +27,19 @@ DataBase Schema
 • attendance (attendance_id, student_id, course_id, date, status)
 • results (result_id, student_id, course_id, exam_type, marks_obtained, max_marks)
 
-// for now we are only creating Backend of the project just give me access in such way that we can 
-Technologies we have to use 
+// for now we are only creating Backend of the project just give me access in such way that we can
+Technologies we have to use
 > Node.js
 > strictly use Express.js for the Backend (keep the Backend Architecture simple for student's only get function for getting data for database Simple)
-> JWT for Authentication make a seed.js by using it I can just add some admin's myself
+> JWT for Authentication make a seed.js by using it I can just add some teacher's myself
 > drizzle for superbase connection
 > and some other important ORM's middlewares
 
-all endpoints and what the do :- 
+all endpoints and what the do :-
 Authentication
 
 • POST /api/auth/login — Logs in a student and returns an authentication token/session.
-• POST /api/admin/login — Logs in an admin and returns an authentication token/session.
+• POST /api/teacher/login — Logs in an teacher and returns an authentication token/session.
 
 Student
 
@@ -48,67 +48,67 @@ Student
 • GET /api/attendance — Returns the logged-in student's attendance records.
 • GET /api/results — Returns the logged-in student's marks/results.
 
-Admin — Students
+Teacher — Students
 
-• GET /api/admin/students — Gets the list of all students.
-• POST /api/admin/students — Adds a new student.
-• POST /api/admin/students/import — Imports multiple students from CSV/Excel.
-• PUT /api/admin/students/:id — Updates a student's information.
-• DELETE /api/admin/students/:id — Deletes a student.
+• GET /api/teacher/students — Gets the list of all students.
+• POST /api/teacher/students — Adds a new student.
+• POST /api/teacher/students/import — Imports multiple students from CSV/Excel.
+• PUT /api/teacher/students/:id — Updates a student's information.
+• DELETE /api/teacher/students/:id — Deletes a student.
 
-Admin — Courses
+Teacher — Courses
 
-• GET /api/admin/courses — Gets all courses.
-• POST /api/admin/courses — Adds a new course.
-• PUT /api/admin/courses/:id — Updates course information.
-• DELETE /api/admin/courses/:id — Deletes a course.
+• GET /api/teacher/courses — Gets all courses.
+• POST /api/teacher/courses — Adds a new course.
+• PUT /api/teacher/courses/:id — Updates course information.
+• DELETE /api/teacher/courses/:id — Deletes a course.
 
-Admin — Enrollment
+Teacher — Enrollment
 
-• GET /api/admin/enrollments — Gets student-course enrollment records.
-• POST /api/admin/enrollments — Enrolls a student in a course.
-• POST /api/admin/enrollments/import — Imports multiple student-course enrollments from CSV/Excel.
-• DELETE /api/admin/enrollments — Removes a student from a course.
+• GET /api/teacher/enrollments — Gets student-course enrollment records.
+• POST /api/teacher/enrollments — Enrolls a student in a course.
+• POST /api/teacher/enrollments/import — Imports multiple student-course enrollments from CSV/Excel.
+• DELETE /api/teacher/enrollments — Removes a student from a course.
 
-Admin — Timetable
+Teacher — Timetable
 
-• GET /api/admin/timetable — Gets timetable records.
-• POST /api/admin/timetable — Adds a timetable entry.
-• PUT /api/admin/timetable/:id — Updates a timetable entry.
-• DELETE /api/admin/timetable/:id — Deletes a timetable entry.
+• GET /api/teacher/timetable — Gets timetable records.
+• POST /api/teacher/timetable — Adds a timetable entry.
+• PUT /api/teacher/timetable/:id — Updates a timetable entry.
+• DELETE /api/teacher/timetable/:id — Deletes a timetable entry.
 
-Admin — Attendance
+Teacher — Attendance
 
-• GET /api/admin/attendance/students — Loads students enrolled in a selected course for attendance marking.
-• POST /api/admin/attendance — Saves attendance for multiple students at once.
-• GET /api/admin/attendance — Gets attendance history.
-• PUT /api/admin/attendance/:id — Updates/corrects an existing attendance record.
+• GET /api/teacher/attendance/students — Loads students enrolled in a selected course for attendance marking.
+• POST /api/teacher/attendance — Saves attendance for multiple students at once.
+• GET /api/teacher/attendance — Gets attendance history.
+• PUT /api/teacher/attendance/:id — Updates/corrects an existing attendance record.
 
-Admin — Results
+Teacher — Results
 
-• GET /api/admin/results/students — Loads students enrolled in a selected course for entering marks.
-• POST /api/admin/results — Saves marks for multiple students at once.
-• POST /api/admin/results/import — Imports marks from CSV/Excel.
-• GET /api/admin/results — Gets result records.
-• PUT /api/admin/results/:id — Updates/corrects a student's marks.
+• GET /api/teacher/results/students — Loads students enrolled in a selected course for entering marks.
+• POST /api/teacher/results — Saves marks for multiple students at once.
+• POST /api/teacher/results/import — Imports marks from CSV/Excel.
+• GET /api/teacher/results — Gets result records.
+• PUT /api/teacher/results/:id — Updates/corrects a student's marks.
 
 
 ---------------------------------Frontend----------------------------
 
-Now Time to create Frontend I don't want any advance frontend just most basic one 
+Now Time to create Frontend I don't want any advance frontend just most basic one
 keep it black and white as i want it to be professional heading should be Student Managemenet System
 
-Have a side navbar same as youtube so that student can access all features from there 
+Have a side navbar same as youtube so that student can access all features from there
 
-Make a seperate Admin Page for the Admin also which will be having all the features i have mentioned in backend 
+Make a seperate Teacher Page for the Teacher also which will be having all the features i have mentioned in backend
 
-Technologies 
-only use "React.js" for the frontend try to make it responsive 
+Technologies
+only use "React.js" for the frontend try to make it responsive
 
-only add those features i have mentined earlier 
-1. Login for student only for now 
-2. TimeTable section where student's can see their time tables 
-3. Result's where Mark's will be store for the project 
+only add those features i have mentined earlier
+1. Login for student only for now
+2. TimeTable section where student's can see their time tables
+3. Result's where Mark's will be store for the project
 4. Attendance Section of the project
 
 all API's i have mentioned already all endpoint's make frontend only in that way and then connect both frontend and Backend

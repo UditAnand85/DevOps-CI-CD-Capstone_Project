@@ -16,7 +16,7 @@ export default function StudentLogin() {
     setLoading(true)
     try {
       const res = await studentLogin(form)
-      login(res.data.token)
+      login(res.data.token, res.data.user)
       navigate('/dashboard')
     } catch (err) {
       setError(err.response?.data?.error || err.response?.data?.message || 'Invalid credentials. Please try again.')
@@ -74,10 +74,10 @@ export default function StudentLogin() {
         </form>
 
         <div className="login-links">
-          Admin? <Link to="/admin/login">Go to Admin Login</Link>
+          Teacher? <Link to="/teacher/login">Go to Teacher Login</Link>
         </div>
         <div className="login-links" style={{ marginTop: 8 }}>
-          New student? <Link to="/register">Create an Account</Link>
+          New here? <Link to="/new-here">Set up your account</Link>
         </div>
       </div>
     </div>

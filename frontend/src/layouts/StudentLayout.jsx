@@ -3,9 +3,9 @@ import { Outlet, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 const navItems = [
+  { to: '/dashboard/courses',    icon: '📚', label: 'My Courses'  },
   { to: '/dashboard',            icon: '⊞', label: 'Dashboard'  },
   { to: '/dashboard/timetable',  icon: '📅', label: 'Timetable'  },
-  { to: '/dashboard/results',    icon: '📊', label: 'Results'    },
   { to: '/dashboard/attendance', icon: '✅', label: 'Attendance' },
 ]
 

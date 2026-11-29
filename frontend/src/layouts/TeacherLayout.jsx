@@ -3,16 +3,15 @@ import { Outlet, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 const navItems = [
-  { to: '/admin',             icon: '⊞', label: 'Dashboard'   },
-  { to: '/admin/students',    icon: '👥', label: 'Students'    },
-  { to: '/admin/courses',     icon: '📚', label: 'Courses'     },
-  { to: '/admin/enrollments', icon: '🔗', label: 'Enrollments' },
-  { to: '/admin/timetable',   icon: '📅', label: 'Timetable'   },
-  { to: '/admin/attendance',  icon: '✅', label: 'Attendance'  },
-  { to: '/admin/results',     icon: '📊', label: 'Results'     },
+  { to: '/teacher',             icon: '⊞', label: 'Dashboard'   },
+  { to: '/teacher/students',    icon: '👥', label: 'Students'    },
+  { to: '/teacher/courses',     icon: '📚', label: 'Courses'     },
+  { to: '/teacher/enrollments', icon: '🔗', label: 'Enrollments' },
+  { to: '/teacher/timetable',   icon: '📅', label: 'Timetable'   },
+  { to: '/teacher/attendance',  icon: '✅', label: 'Attendance'  },
 ]
 
-export default function AdminLayout() {
+export default function TeacherLayout() {
   const [collapsed, setCollapsed]   = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const { user, logout } = useAuth()
@@ -30,7 +29,7 @@ export default function AdminLayout() {
       {/* Mobile header */}
       <header className="header-bar">
         <button className="burger-btn" onClick={() => setMobileOpen(v => !v)}>☰</button>
-        <span className="logo-text">SMS — {isTeacher ? 'Faculty Portal' : 'Admin'}</span>
+        <span className="logo-text">SMS — Faculty Portal</span>
       </header>
 
       {mobileOpen && (
@@ -42,8 +41,8 @@ export default function AdminLayout() {
 
       <nav className={`sidenav${collapsed ? ' collapsed' : ''}${mobileOpen ? ' open' : ''}`}>
         <div className="sidenav-logo">
-          <div className="logo-icon">{isTeacher ? 'T' : 'A'}</div>
-          <span className="logo-label">{isTeacher ? 'Faculty Panel' : 'Admin Panel'}<br/><small style={{fontWeight:400,opacity:0.6}}>SMS</small></span>
+          <div className="logo-icon">T</div>
+          <span className="logo-label">Faculty Panel<br/><small style={{fontWeight:400,opacity:0.6}}>SMS</small></span>
         </div>
 
         <div className="nav-section">
@@ -52,7 +51,7 @@ export default function AdminLayout() {
             <NavLink
               key={item.to}
               to={item.to}
-              end={item.to === '/admin'}
+              end={item.to === '/teacher'}
               className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}
               onClick={() => setMobileOpen(false)}
             >
@@ -66,7 +65,7 @@ export default function AdminLayout() {
           <div className="nav-section-title">Account</div>
           <div className="nav-item" style={{ cursor:'default' }}>
             <span className="nav-icon">{isTeacher ? '👨‍🏫' : '🛡️'}</span>
-            <span className="nav-label">{user?.username || (isTeacher ? 'Teacher' : 'Admin')}</span>
+            <span className="nav-label">{user?.username || 'Teacher'}</span>
           </div>
           <button className="nav-item" style={{ width:'100%', background:'none', border:'none', textAlign:'left' }} onClick={handleLogout}>
             <span className="nav-icon">⎋</span>

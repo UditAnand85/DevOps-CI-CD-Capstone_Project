@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { useNavigate, useSearchParams, Link } from 'react-router-dom'
-import { studentLogin, teacherLogin, adminLogin } from '../api'
+import { studentLogin, teacherLogin } from '../api'
 import { useAuth } from '../context/AuthContext'
 import './Login.css'
 
@@ -10,7 +10,7 @@ const ROLES = {
     title: 'Student',
     badge: 'Academic Portal',
     icon: '🎓',
-    desc: 'View your course timetables, attendance percentages, and semester exam results.',
+    desc: 'View your course timetable and attendance.',
     actionLabel: 'Login as Student',
     destination: '/dashboard',
     themeColor: 'student',
@@ -20,20 +20,10 @@ const ROLES = {
     title: 'Teacher',
     badge: 'Faculty Portal',
     icon: '👨‍🏫',
-    desc: 'Register students, mark attendance, import data, and publish exam marks.',
+    desc: 'Manage students and courses, prepare timetables, and mark attendance.',
     actionLabel: 'Login as Teacher',
-    destination: '/admin',
+    destination: '/teacher',
     themeColor: 'teacher',
-  },
-  admin: {
-    key: 'admin',
-    title: 'Admin',
-    badge: 'System Admin',
-    icon: '🛡️',
-    desc: 'Configure university courses, manage timetables, user access, and departments.',
-    actionLabel: 'Login as Admin',
-    destination: '/admin',
-    themeColor: 'admin',
   },
 }
 
@@ -93,26 +83,26 @@ export default function Login({ defaultRole = 'student' }) {
         res = await studentLogin(payload)
       } else if (roleKey === 'teacher') {
         res = await teacherLogin(payload)
-      } else if (roleKey === 'admin') {
-        res = await adminLogin(payload)
       }
 
       if (res?.data?.token) {
-        login(res.data.token)
+        login(res.data.token, res.data.user)
         navigate(roleConfig.destination)
       } else {
         throw new Error('No authentication token received.')
       }
     } catch (err) {
       const serverMsg = err.response?.data?.error || err.response?.data?.message
-      if (serverMsg) {
+      if (err.response?.data?.code === 'FIRST_LOGIN_REQUIRED') {
+        setError('Use the New here link below to check enrollment and set your password.')
+      } else if (serverMsg) {
         setError(serverMsg)
       } else if (roleKey === 'student') {
-        setError('Invalid student credentials. Please verify your email/username and password.')
+        setError('Invalid student credentials. Check your email/username and password.')
       } else if (roleKey === 'teacher') {
         setError('Invalid teacher credentials. Please verify your faculty username and password.')
       } else {
-        setError('Invalid admin credentials. Please verify your administrator username and password.')
+        setError('Invalid login credentials.')
       }
     } finally {
       setLoading(false)
@@ -257,14 +247,14 @@ export default function Login({ defaultRole = 'student' }) {
           </div>
 
           {/* Student enrollment notice (Requirement: student registration can only be done by teachers) */}
-          <div className="login-footer-note">
+          {selectedRole === 'student' && <div className="login-footer-note">
             <span>
-              ℹ️ <strong>Note:</strong> Student self-registration is disabled. Students can only be enrolled and registered by teachers or administrators.
+              ℹ️ <strong>New here?</strong> Enter your student email, then <Link to="/new-here">set up your account</Link>.
             </span>
-          </div>
+          </div>}
         </section>
 
-        {/* ── SECOND HALF: OPTIONS BUTTONS (STUDENT, TEACHER, ADMIN) ── */}
+        {/* ── SECOND HALF: OPTIONS BUTTONS (STUDENT AND TEACHER) ── */}
         <section className="login-right-half" aria-label="Portal Selection">
           <div>
             <div className="login-roles-header">
@@ -327,7 +317,7 @@ export default function Login({ defaultRole = 'student' }) {
                       <span className="role-info-badge">Faculty</span>
                     </div>
                     <p className="role-info-desc">
-                      Register students, take class attendance & upload results.
+                      Manage student access, courses, timetables, and attendance.
                     </p>
                   </div>
                 </div>
@@ -345,40 +335,7 @@ export default function Login({ defaultRole = 'student' }) {
                 </button>
               </div>
 
-              {/* Option iii: Login as Admin */}
-              <div
-                id="role-option-admin"
-                className={`role-option-card admin ${selectedRole === 'admin' ? 'selected' : ''}`}
-                onClick={() => handleRoleOptionClick('admin')}
-                role="button"
-                tabIndex={0}
-                onKeyDown={e => e.key === 'Enter' && handleRoleOptionClick('admin')}
-              >
-                <div className="role-option-main">
-                  <div className="role-icon-box">🛡️</div>
-                  <div>
-                    <div className="role-info-title-wrap">
-                      <h3 className="role-info-title">Admin</h3>
-                      <span className="role-info-badge">Management</span>
-                    </div>
-                    <p className="role-info-desc">
-                      Full system administration, courses, enrollments & logs.
-                    </p>
-                  </div>
-                </div>
-                <button
-                  id="btn-login-as-admin"
-                  type="button"
-                  className="role-action-btn admin"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    handleRoleOptionClick('admin')
-                  }}
-                  disabled={loading}
-                >
-                  Login as Admin
-                </button>
-              </div>
+
             </div>
           </div>
 

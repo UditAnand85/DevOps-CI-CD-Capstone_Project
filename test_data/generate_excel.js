@@ -21,7 +21,6 @@ sheet.columns = [
   { header: "last_name", key: "last_name", width: 15 },
   { header: "email", key: "email", width: 30 },
   { header: "username", key: "username", width: 20 },
-  { header: "password", key: "password", width: 18 },
   { header: "current_semester", key: "current_semester", width: 18 },
 ];
 
@@ -36,16 +35,16 @@ sheet.getRow(1).font = { bold: true, color: { argb: "FFFFFFFF" } };
 
 // Data rows
 const students = [
-  { first_name: "Amit",   last_name: "Mishra",   email: "amit.mishra@university.com",    username: "amit_mishra",    password: "Excel@123", current_semester: 1 },
-  { first_name: "Deepa",  last_name: "Menon",    email: "deepa.menon@university.com",    username: "deepa_menon",    password: "Excel@456", current_semester: 3 },
-  { first_name: "Karan",  last_name: "Thakur",   email: "karan.thakur@university.com",   username: "karan_thakur",   password: "Excel@789", current_semester: 5 },
-  { first_name: "Pooja",  last_name: "Deshmukh", email: "pooja.deshmukh@university.com",  username: "pooja_deshmukh", password: "Excel@012", current_semester: 2 },
-  { first_name: "Suresh", last_name: "Yadav",    email: "suresh.yadav@university.com",   username: "suresh_yadav",   password: "Excel@345", current_semester: 4 },
-  { first_name: "Neha",   last_name: "Chauhan",  email: "neha.chauhan@university.com",   username: "neha_chauhan",   password: "Excel@678", current_semester: 6 },
-  { first_name: "Raj",    last_name: "Malhotra", email: "raj.malhotra@university.com",   username: "raj_malhotra",   password: "Excel@901", current_semester: 7 },
-  { first_name: "Simran", last_name: "Kaur",     email: "simran.kaur@university.com",    username: "simran_kaur",    password: "Excel@234", current_semester: 8 },
-  { first_name: "Tushar", last_name: "Agarwal",  email: "tushar.agarwal@university.com", username: "tushar_agarwal", password: "Excel@567", current_semester: 2 },
-  { first_name: "Ritu",   last_name: "Saxena",   email: "ritu.saxena@university.com",    username: "ritu_saxena",    password: "Excel@890", current_semester: 4 },
+  { first_name: "Amit",   last_name: "Mishra",   email: "amit.mishra@university.com",    username: "amit_mishra", current_semester: 1 },
+  { first_name: "Deepa",  last_name: "Menon",    email: "deepa.menon@university.com",    username: "deepa_menon", current_semester: 3 },
+  { first_name: "Karan",  last_name: "Thakur",   email: "karan.thakur@university.com",   username: "karan_thakur", current_semester: 5 },
+  { first_name: "Pooja",  last_name: "Deshmukh", email: "pooja.deshmukh@university.com",  username: "pooja_deshmukh", current_semester: 2 },
+  { first_name: "Suresh", last_name: "Yadav",    email: "suresh.yadav@university.com",   username: "suresh_yadav", current_semester: 4 },
+  { first_name: "Neha",   last_name: "Chauhan",  email: "neha.chauhan@university.com",   username: "neha_chauhan", current_semester: 6 },
+  { first_name: "Raj",    last_name: "Malhotra", email: "raj.malhotra@university.com",   username: "raj_malhotra", current_semester: 7 },
+  { first_name: "Simran", last_name: "Kaur",     email: "simran.kaur@university.com",    username: "simran_kaur", current_semester: 8 },
+  { first_name: "Tushar", last_name: "Agarwal",  email: "tushar.agarwal@university.com", username: "tushar_agarwal", current_semester: 2 },
+  { first_name: "Ritu",   last_name: "Saxena",   email: "ritu.saxena@university.com",    username: "ritu_saxena", current_semester: 4 },
 ];
 
 students.forEach((s) => sheet.addRow(s));

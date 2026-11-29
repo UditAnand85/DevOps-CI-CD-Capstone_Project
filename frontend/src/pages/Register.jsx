@@ -41,7 +41,7 @@ export default function Register() {
     try {
       const { confirm_password, ...payload } = form
       const res = await studentRegister({ ...payload, current_semester: Number(payload.current_semester) })
-      login(res.data.token)
+      login(res.data.token, res.data.user)
       navigate('/')
     } catch (err) {
       setError(err.response?.data?.error || err.response?.data?.message || 'Registration failed. Please try again.')

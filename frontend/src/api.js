@@ -15,57 +15,44 @@ API.interceptors.request.use((config) => {
 
 // ---------- Auth ----------
 export const studentLogin    = (data) => API.post('/api/auth/student/login', data)
+export const checkStudentEnrollment = (data) => API.post('/api/auth/student/check-enrollment', data)
+export const activateStudent = (data) => API.post('/api/auth/student/activate', data)
 export const teacherLogin    = (data) => API.post('/api/auth/teacher/login', data)
-export const adminLogin      = (data) => API.post('/api/auth/admin/login', data)
 export const studentRegister = (data) => API.post('/api/auth/register', data)
 
 // ---------- Student ----------
 export const getProfile    = ()     => API.get('/api/student/profile')
 export const getTimetable  = ()     => API.get('/api/student/timetable')
 export const getAttendance = ()     => API.get('/api/student/attendance')
-export const getResults    = ()     => API.get('/api/student/results')
+export const getStudentCourses = () => API.get('/api/student/courses')
 
-// ---------- Admin – Students ----------
-export const adminGetStudents    = ()           => API.get('/api/admin/students')
-export const adminAddStudent     = (data)       => API.post('/api/admin/students', data)
-export const adminUpdateStudent  = (id, data)   => API.put(`/api/admin/students/${id}`, data)
-export const adminDeleteStudent  = (id)         => API.delete(`/api/admin/students/${id}`)
-export const adminImportStudents = (formData)   =>
-  API.post('/api/admin/students/import', formData, { headers: { 'Content-Type': 'multipart/form-data' } })
+// ---------- Teacher – Students ----------
+export const teacherGetStudents    = ()           => API.get('/api/teacher/students')
+export const teacherAddStudent     = (data)       => API.post('/api/teacher/students', data)
+export const teacherUpdateStudent  = (id, data)   => API.put(`/api/teacher/students/${id}`, data)
+export const teacherDeleteStudent  = (id)         => API.delete(`/api/teacher/students/${id}`)
+export const teacherImportStudents = (formData)   =>
+  API.post('/api/teacher/students/import', formData, { headers: { 'Content-Type': 'multipart/form-data' } })
 
-// ---------- Admin – Courses ----------
-export const adminGetCourses    = ()           => API.get('/api/admin/courses')
-export const adminAddCourse     = (data)       => API.post('/api/admin/courses', data)
-export const adminUpdateCourse  = (id, data)   => API.put(`/api/admin/courses/${id}`, data)
-export const adminDeleteCourse  = (id)         => API.delete(`/api/admin/courses/${id}`)
+// ---------- Teacher – Courses ----------
+export const teacherGetCourses    = ()           => API.get('/api/teacher/courses')
+export const teacherGetTeachers   = ()           => API.get('/api/teacher/teachers')
+export const teacherGetSemesters  = ()           => API.get('/api/teacher/semesters')
+export const teacherAddCourse     = (data)       => API.post('/api/teacher/courses', data)
+export const teacherUpdateCourse  = (id, data)   => API.put(`/api/teacher/courses/${id}`, data)
+export const teacherDeleteCourse  = (id)         => API.delete(`/api/teacher/courses/${id}`)
 
-// ---------- Admin – Enrollments ----------
-export const adminGetEnrollments    = ()         => API.get('/api/admin/enrollments')
-export const adminAddEnrollment     = (data)     => API.post('/api/admin/enrollments', data)
-export const adminDeleteEnrollment  = (data)     => API.delete('/api/admin/enrollments', { data })
-export const adminImportEnrollments = (formData) =>
-  API.post('/api/admin/enrollments/import', formData, { headers: { 'Content-Type': 'multipart/form-data' } })
+// ---------- Teacher – Enrollments ----------
+export const teacherGetEnrollments    = ()         => API.get('/api/teacher/enrollments')
 
-// ---------- Admin – Timetable ----------
-export const adminGetTimetable    = ()           => API.get('/api/admin/timetable')
-export const adminAddTimetable    = (data)       => API.post('/api/admin/timetable', data)
-export const adminUpdateTimetable = (id, data)   => API.put(`/api/admin/timetable/${id}`, data)
-export const adminDeleteTimetable = (id)         => API.delete(`/api/admin/timetable/${id}`)
+// ---------- Teacher – Timetable ----------
+export const teacherGetTimetable    = ()           => API.get('/api/teacher/timetable')
 
-// ---------- Admin – Attendance ----------
-export const adminGetAttendanceStudents = (courseId) =>
-  API.get(`/api/admin/attendance/students?courseId=${courseId}`)
-export const adminSaveAttendance        = (data)     => API.post('/api/admin/attendance', data)
-export const adminGetAttendance         = ()         => API.get('/api/admin/attendance')
-export const adminUpdateAttendance      = (id, data) => API.put(`/api/admin/attendance/${id}`, data)
+// ---------- Teacher – Attendance ----------
+export const teacherGetAttendanceStudents = (courseId) =>
+  API.get(`/api/teacher/attendance/students?course_id=${courseId}`)
+export const teacherSaveAttendance        = (data)     => API.post('/api/teacher/attendance', data)
+export const teacherGetAttendance         = (params)   => API.get('/api/teacher/attendance', { params })
 
-// ---------- Admin – Results ----------
-export const adminGetResultStudents = (courseId) =>
-  API.get(`/api/admin/results/students?courseId=${courseId}`)
-export const adminSaveResults       = (data)       => API.post('/api/admin/results', data)
-export const adminGetResults        = ()           => API.get('/api/admin/results')
-export const adminUpdateResult      = (id, data)   => API.put(`/api/admin/results/${id}`, data)
-export const adminImportResults     = (formData)   =>
-  API.post('/api/admin/results/import', formData, { headers: { 'Content-Type': 'multipart/form-data' } })
 
 export default API

@@ -1,0 +1,1 @@
+ALTER TABLE timetables DROP COLUMN IF EXISTS semester;
