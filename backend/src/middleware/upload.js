@@ -1,9 +1,15 @@
 import multer from "multer";
 import path from "path";
 import fs from "fs";
+import os from "os";
 
-// Ensure uploads directory exists
-const uploadDir = "uploads/";
+// Vercel functions have a read-only application directory. Use the writable
+// temporary directory there; uploaded spreadsheets are parsed and deleted by
+// the import controller, so they do not need persistent storage.
+const uploadDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), "student-management-uploads")
+  : path.resolve("uploads");
+
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
